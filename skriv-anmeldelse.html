@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<title>Del din oplevelse – Jord og Hjerte</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1e5c2e;
+    --green-mid: #2d7a40;
+    --green-light: #4a9e60;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --warm-white: #faf8f4;
+    --brown-soft: #8b7355;
+    --text-dark: #1a2e1e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: rgba(250,248,244,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(30,92,46,0.12);
+    padding: 0 3rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--green-deep);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .topbar-logo img { height: 42px; width: auto; flex-shrink: 0; }
+  .topbar-logo span {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    display: block;
+  }
+  .topbar-back {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+  .topbar-back:hover { color: var(--green-deep); }
+
+  /* ── HERO ── */
+  .page-hero {
+    background: var(--green-deep);
+    padding: 5rem 3rem 4rem;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+  .page-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .page-hero h1 em { font-style: italic; }
+  .page-hero p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    max-width: 540px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* ── FORMULAR ── */
+  .form-container {
+    flex: 1;
+    background: var(--cream);
+    padding: 5rem 3rem;
+  }
+  .form-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--green-mid);
+  }
+
+  .form-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300;
+    color: var(--green-deep);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .form-heading em { font-style: italic; }
+
+  .form-intro {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #4a5c4e;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .form-group { margin-bottom: 1.4rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 0.4rem;
+    font-weight: 400;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--warm-white);
+    border: 1.5px solid rgba(30,92,46,0.2);
+    border-radius: 3px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    font-weight: 300;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--green-mid);
+  }
+  .form-group textarea { min-height: 160px; resize: vertical; line-height: 1.7; }
+
+  /* Stars rating */
+  .star-rating {
+    display: flex; gap: 0.5rem; align-items: center;
+    padding: 10px 0;
+  }
+  .star-rating input[type="radio"] { display: none; }
+  .star-rating label {
+    font-size: 2rem;
+    color: rgba(30,92,46,0.2);
+    cursor: pointer;
+    transition: color 0.2s;
+    letter-spacing: 2px;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 0 3px;
+  }
+  .star-rating label:hover,
+  .star-rating label:hover ~ label,
+  .star-rating input:checked ~ label { color: #c8a96e; }
+  .star-rating { flex-direction: row-reverse; justify-content: flex-end; }
+  .star-rating label:hover,
+  .star-rating label:hover ~ label { color: #c8a96e; }
+
+  .consent-group {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    margin-bottom: 1.4rem;
+  }
+  .consent-group input[type="checkbox"] {
+    width: 18px; height: 18px; min-width: 18px;
+    margin-top: 2px; cursor: pointer;
+    accent-color: var(--green-deep);
+  }
+  .consent-group label {
+    font-size: 0.82rem;
+    color: #4a5c4e;
+    line-height: 1.6;
+    font-weight: 300;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .btn-submit {
+    background: var(--green-deep);
+    color: var(--cream);
+    padding: 15px 40px;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s;
+    border-radius: 2px;
+  }
+  .btn-submit:hover { background: var(--green-mid); }
+
+  /* ── SUCCESS MESSAGE ── */
+  .success-msg {
+    display: none;
+    background: var(--green-deep);
+    color: var(--cream);
+    padding: 2rem;
+    border-radius: 4px;
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .success-msg h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+  }
+  .success-msg p {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.8);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(245,240,232,0.5);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+  footer a { color: rgba(245,240,232,0.5); text-decoration: none; transition: color 0.3s; }
+  footer a:hover { color: var(--cream); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .topbar { padding: 0 1.2rem; }
+    .page-hero { padding: 3.5rem 1.5rem 3rem; }
+    .form-container { padding: 3rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem; }
+  }
+  .form-two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:end; }
+  @media (max-width:520px){ .form-two-col { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="https://jordoghjerte.dk/" class="topbar-logo">
+    <img src="logo/jordoghjerte-logo-transparent.png" alt="Jord og Hjerte logo">
+    <div>Jord og Hjerte<span>Heilpraktiker Julie Wedel</span></div>
+  </a>
+</div>
+
+<!-- HERO -->
+<div class="page-hero">
+  <p class="hero-eyebrow">Jord og Hjerte &middot; Klinikkens stemmer</p>
+  <h1>Del din <em>oplevelse</em></h1>
+  <p>Dine ord betyder alt – både for andre der søger hjælp, og for mig som behandler. Tak fordi du vil dele.</p>
+</div>
+
+<!-- FORMULAR -->
+<div class="form-container">
+  <div class="form-inner">
+    <div class="section-label">Anmeldelse</div>
+    <h2 class="form-heading">Skriv din <em>anmeldelse</em></h2>
+    <p class="form-intro">Udfyld formularen nedenfor. Din anmeldelse vises på hjemmesiden, når Julie har godkendt den. Du bestemmer selv, om dit navn og by må fremgå.</p>
+
+    <!-- OBS: Opret konto på formspree.io med modtager JulieWedel@jordoghjerte.dk (Formspree-ID mrewyrvn er indsat) -->
+    <form id="testimonialForm" action="https://formspree.io/f/mrewyrvn" method="POST">
+      <input type="hidden" name="_subject" value="Ny anmeldelse til Jord og Hjerte">
+      <input type="hidden" name="type" value="anmeldelse">
+
+      <!-- Stjernebedømmelse -->
+      <div class="form-group">
+        <label>Din bedømmelse</label>
+        <div class="star-rating">
+          <input type="radio" id="s5" name="rating" value="5 stjerner">
+          <label for="s5" title="5 stjerner">&#9733;</label>
+          <input type="radio" id="s4" name="rating" value="4 stjerner">
+          <label for="s4" title="4 stjerner">&#9733;</label>
+          <input type="radio" id="s3" name="rating" value="3 stjerner">
+          <label for="s3" title="3 stjerner">&#9733;</label>
+          <input type="radio" id="s2" name="rating" value="2 stjerner">
+          <label for="s2" title="2 stjerner">&#9733;</label>
+          <input type="radio" id="s1" name="rating" value="1 stjerne" checked>
+          <label for="s1" title="1 stjerne">&#9733;</label>
+        </div>
+      </div>
+
+      <!-- Anmeldelsestekst -->
+      <div class="form-group">
+        <label>Din oplevelse <span style="color:var(--brown-soft); font-style:italic;">(påkrævet)</span></label>
+        <textarea name="anmeldelse" placeholder="Beskriv din oplevelse hos Jord og Hjerte – hvad fik du ud af behandlingen? Hvordan følte du dig? Hvad ville du fortælle en ven?" required></textarea>
+      </div>
+
+      <!-- Navn og by -->
+      <div class="form-two-col">
+        <div class="form-group">
+          <label>Fornavn (vises på hjemmesiden)</label>
+          <input type="text" name="fornavn" placeholder="Dit fornavn">
+        </div>
+        <div class="form-group">
+          <label>By (valgfrit)</label>
+          <input type="text" name="by" placeholder="F.eks. Nykøbing Sj.">
+        </div>
+      </div>
+
+      <!-- Behandling -->
+      <div class="form-group">
+        <label>Hvilken type konsultation har du modtaget?</label>
+        <select name="behandling">
+          <option value="">Vælg...</option>
+          <option>Første konsultation</option>
+          <option>Opfølgende konsultation</option>
+          <option>Ønsker ikke at oplyse</option>
+        </select>
+      </div>
+
+      <!-- Kontaktemail (ikke vist på hjemmesiden) -->
+      <div class="form-group">
+        <label>E-mail <span style="color:var(--brown-soft); font-style:italic;">(vises ikke – bruges kun til bekræftelse)</span></label>
+        <input type="email" name="email" placeholder="din@email.dk">
+      </div>
+
+      <!-- Samtykke -->
+      <div class="consent-group">
+        <input type="checkbox" id="consent" name="samtykke" value="ja" required>
+        <label for="consent">
+          Jeg giver samtykke til, at min anmeldelse (med fornavn og by) må vises på jordoghjerte.dk efter godkendelse af Julie Wedel. Jeg kan til enhver tid bede om at få den fjernet ved at skrive til <a href="mailto:JulieWedel@jordoghjerte.dk" style="color:var(--green-mid);">JulieWedel@jordoghjerte.dk</a>.
+        </label>
+      </div>
+
+      <button type="submit" class="btn-submit">Indsend anmeldelse</button>
+    </form>
+
+    <!-- Success message (vises ved formspree redirect eller JS) -->
+    <div class="success-msg" id="successMsg">
+      <h3>Mange tak! 🌿</h3>
+      <p>Din anmeldelse er modtaget og vil blive gennemgået af Julie. Du hører fra hende, når den er godkendt og publiceret.</p>
+    </div>
+
+    <!-- Privacy note -->
+    <p style="margin-top: 2rem; font-size: 0.78rem; color: var(--brown-soft); font-style: italic; font-family: 'Cormorant Garamond', serif; line-height: 1.7; text-align: center;">
+      Dine oplysninger behandles fortroligt. Se vores <a href="/#privatlivspolitik" style="color: var(--green-mid);">privatlivspolitik</a>.
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>&copy; 2026 Jord og Hjerte &middot; Julie Wedel</span>
+  <a href="https://jordoghjerte.dk/">Tilbage til hjemmesiden</a>
+</footer>
+
+<script>
+  // Håndter Formspree success state (URL parameter ?success=true)
+  if (window.location.search.includes('success')) {
+    document.getElementById('testimonialForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  // Stjernebedømmelse: vis korrekt markering med CSS-variabel
+  document.querySelectorAll('.star-rating input').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+      // handled by CSS :checked selector
+    });
+  });
+
+  // Sæt standard til 5 stjerner
+  document.getElementById('s5').checked = true;
+</script>
+
+</body>
+</html>
