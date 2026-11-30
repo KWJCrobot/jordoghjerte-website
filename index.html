@@ -1451,8 +1451,14 @@ ml('account', '2609111');
     w.hidden=false;
     var ph=document.querySelector('.planway-embed'); if(ph){ ph.style.display='none'; }
     sizePlanwayInline();
-    var navH=(document.querySelector('nav')||{offsetHeight:88}).offsetHeight;
-    window.scrollTo({ top: w.getBoundingClientRect().top + window.scrollY - navH - 12, behavior: 'smooth' });
+    var toWrap=function(smooth){
+      var navH=(document.querySelector('nav')||{offsetHeight:88}).offsetHeight;
+      window.scrollTo({ top: w.getBoundingClientRect().top + window.scrollY - navH - 12, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    toWrap(true);
+    // Planway flytter fokus/scroll når den indlæses; ret positionen bagefter, så rammens overskrift ikke gemmer sig under menuen
+    if(!f.dataset.fixed){ f.dataset.fixed='1'; f.addEventListener('load', function(){ setTimeout(function(){ toWrap(false); }, 150); setTimeout(function(){ toWrap(false); }, 900); }); }
+    else { setTimeout(function(){ toWrap(false); }, 600); }
   }
   function hidePlanwayInline(){
     document.getElementById('planwayInlineWrap').hidden=true;
