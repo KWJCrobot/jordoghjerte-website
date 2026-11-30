@@ -869,6 +869,14 @@
   .reviews-all-link:hover { background:rgba(245,240,232,0.1); }
   @media (max-width:1024px){ .reviews-grid { grid-template-columns:1fr 1fr; max-width:820px; } }
   @media (max-width:768px){ .reviews-grid { grid-template-columns:1fr; max-width:560px; } .review-card { padding:2.25rem 1.75rem; } .testimonial-section { padding:4rem 1.5rem; } }
+
+  /* ── PLANWAY FULDSKÆRMSBOOKING ── */
+  .pw-overlay { position: fixed; inset: 0; z-index: 2000; background: var(--cream); display: flex; flex-direction: column; }
+  .pw-overlay[hidden] { display: none; }
+  .pw-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 10px 16px; background: var(--green-deep); color: var(--cream); font-family: 'Jost', sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .pw-bar button { background: transparent; border: 1px solid rgba(245,240,232,0.6); color: var(--cream); padding: 8px 14px; font-family: 'Jost', sans-serif; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; border-radius: 2px; }
+  .pw-bar button:hover { background: rgba(245,240,232,0.12); }
+  .pw-frame { flex: 1 1 auto; width: 100%; border: 0; display: block; background: var(--cream); }
 </style>
 <!-- MailerLite Universal -->
 <script>
@@ -897,7 +905,7 @@ ml('account', '2609111');
     <li><a href="#behandlinger">Behandlinger</a></li>
     <li><a href="#kontakt">Kontakt</a></li>
     <li><a href="#nyhedsbrev">Nyhedsbrev</a></li>
-    <li><a href="#gavekort">Gavekort</a></li>
+    <li><a href="https://jord-og-hjerte.planway.com/widget/buy_giftcard" target="_blank" rel="noopener">Gavekort</a></li>
     <li><a href="#booking" class="nav-cta">Book tid</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Åbn menu" onclick="var nl=document.getElementById('navLinks');nl.classList.toggle('open');this.classList.toggle('active');">
@@ -1155,28 +1163,13 @@ ml('account', '2609111');
       </div>
     </div>
 
-    <!-- Planway embed — erstat URL'en https://jord-og-hjerte.planway.com med widgetten fra Julies Planway-konto -->
-    <div class="planway-embed" style="margin-top:2rem; background: var(--warm-white); border-radius:4px; border:1px solid rgba(30,92,46,0.12); overflow:hidden;">
+    <!-- Planway booking: åbnes i fuldskærmsvindue (pwOverlay nederst på siden), så Planway får hele skærmen og scroller selv -->
+    <div class="planway-embed" style="margin-top:2rem; background: var(--warm-white); border-radius:4px; border:1px solid rgba(30,92,46,0.12);">
       <div id="planwayPlaceholder" style="padding:3.5rem 1.5rem; text-align:center;">
-        <button type="button" class="btn-primary" style="font-size:0.85rem; padding:16px 40px;" onclick="loadPlanway()">Vis ledige tider</button>
-        <p class="booking-note" style="margin-top:1rem;">Booking-kalenderen åbnes her på siden.</p>
+        <button type="button" class="btn-primary" style="font-size:0.85rem; padding:16px 40px;" onclick="openPlanway()">Vis ledige tider</button>
+        <p class="booking-note" style="margin-top:1rem;">Kalenderen åbner i fuld skærm. Luk den igen med krydset øverst.</p>
       </div>
-      <iframe
-        id="planwayFrame"
-        data-src="https://jord-og-hjerte.planway.com"
-        title="Planway booking – Jord og Hjerte"
-        style="width:100%; min-height:720px; border:0; display:none;"
-        loading="lazy">
-      </iframe>
     </div>
-    <script>
-      function loadPlanway(){
-        var f=document.getElementById('planwayFrame');
-        if(!f.getAttribute('src')){ f.setAttribute('src', f.getAttribute('data-src')); }
-        f.style.display='block';
-        var ph=document.getElementById('planwayPlaceholder'); if(ph){ ph.style.display='none'; }
-      }
-    </script>
 
     <a href="https://jord-og-hjerte.planway.com" target="_blank" rel="noopener" class="btn-primary" style="font-size:0.85rem; padding:16px 40px; margin-top:1.5rem;">Åbn kalender og book tid</a>
     <p class="booking-note">Kan du ikke se kalenderen? Du er også velkommen til at ringe eller skrive direkte – jeg svarer altid inden for 24 timer.</p>
@@ -1410,6 +1403,35 @@ ml('account', '2609111');
     [60, 350, 900].forEach(function (d) { setTimeout(spring, d); });
   });
 })();
+</script>
+
+<!-- PLANWAY FULDSKÆRMSBOOKING -->
+<div id="pwOverlay" class="pw-overlay" role="dialog" aria-modal="true" aria-label="Book tid hos Jord og Hjerte" hidden>
+  <div class="pw-bar">
+    <span>Book tid · Jord og Hjerte</span>
+    <button type="button" onclick="closePlanway()" aria-label="Luk booking">Luk &#10005;</button>
+  </div>
+  <iframe id="planwayFrame" class="pw-frame" data-src="https://jord-og-hjerte.planway.com" title="Planway booking – Jord og Hjerte"></iframe>
+</div>
+<script>
+  function openPlanway(){
+    var o=document.getElementById('pwOverlay'), f=document.getElementById('planwayFrame');
+    if(!f.getAttribute('src')){ f.setAttribute('src', f.getAttribute('data-src')); }
+    o.hidden=false;
+    document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
+    try { history.pushState({pw:1}, '', '#book'); } catch(e){}
+  }
+  function hidePlanway(){
+    document.getElementById('pwOverlay').hidden=true;
+    document.documentElement.style.overflow=''; document.body.style.overflow='';
+  }
+  function closePlanway(){
+    if(history.state && history.state.pw){ history.back(); } else { hidePlanway(); }
+  }
+  var loadPlanway=openPlanway;
+  window.addEventListener('popstate', function(){ if(!document.getElementById('pwOverlay').hidden){ hidePlanway(); } });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !document.getElementById('pwOverlay').hidden){ closePlanway(); } });
+  if(location.hash==='#book'){ try { history.replaceState(null,'',location.pathname+'#booking'); } catch(e){} }
 </script>
 </body>
 </html>
